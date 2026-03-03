@@ -140,13 +140,15 @@ int main(bool hardReset)
 
 	// init VDP
 	VDP_setScreenWidth256();
-	VDP_setPlaneSize(32, 32, TRUE);
+	VDP_setPlaneSize(32, 64, TRUE);
+	VDP_setBGBAddress(0xE000);
 	VDP_setScrollingMode(HSCROLL_PLANE, VSCROLL_PLANE);
 	VDP_setHorizontalScroll(BG_A, 0);
 	VDP_setHorizontalScroll(BG_B, 4); // offset second plane by 4 pixels
+	VDP_setVerticalScroll(BG_B, 28 * 8);
 	VDP_setBackgroundColor(1);
 	u16 PAA = VDP_getPlaneAddress(BG_A, 0, 0);
-	u16 PBA = VDP_getPlaneAddress(BG_B, 0, 0);
+	// u16 PBA = VDP_getPlaneAddress(BG_B, 0, 0);
 
 	while(TRUE)
 	{
@@ -344,8 +346,8 @@ int main(bool hardReset)
 
 		// end of the frame and dma copy
 		SYS_doVBlankProcess();
-		DMA_doDmaFast(DMA_VRAM, frame_buffer, PAA, 896, 2);
-		DMA_doDmaFast(DMA_VRAM, frame_buffer+896, PBA, 896, 2);
+		DMA_doDmaFast(DMA_VRAM, frame_buffer, PAA, 896 * 2, 2);
+		// DMA_doDmaFast(DMA_VRAM, frame_buffer+896, PBA, 896, 2);
 
 		//VDP_showFPS(1);
 		VDP_showCPULoad();
